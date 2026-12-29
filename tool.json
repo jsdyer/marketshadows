@@ -1,7 +1,7 @@
 {
   "id": "marketshadows",
   "title": "Market Shadows",
-  "description": "Read CIRO short-sale summaries, signed trading corrections and short positions in your browser.",
+  "description": "Read CIRO short-sale data in your browser or replay historical Robinhood holder counts with Robintrack.",
   "category": "money",
   "tags": [
     "ciro",
@@ -9,7 +9,11 @@
     "short",
     "selling",
     "stocks",
-    "volume"
+    "volume",
+    "robintrack",
+    "robinhood",
+    "cruise lines",
+    "historical stock popularity"
   ],
   "icon": "chart-candlestick",
   "url": "/marketshadows/",
@@ -17,7 +21,7 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "Open CIRO summary, trading corrections and position files or paste original report rows."
+    "mode": "mixed",
+    "detail": "Open CIRO reports locally or compare daily holder counts from a fixed Robintrack archive."
   }
 }

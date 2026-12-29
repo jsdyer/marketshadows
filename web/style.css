@@ -131,3 +131,31 @@ small { display: block; color: var(--muted); font-size: .72rem; overflow-wrap: a
 .move-up { color: #346c41; font-weight: 700; }
 .move-down { color: #8b472d; font-weight: 700; }
 @media (max-width: 600px) { .movers-controls { grid-template-columns: 1fr; } }
+
+/* A separate doorway keeps public historical counts away from the CIRO importer. */
+.mast .hero { padding-block: clamp(1.45rem, 4vw, 3rem) 1.5rem; }
+.replay-entry {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .95rem 1.2rem;
+  border: 1px solid #5a8882;
+  background: #10373e;
+  color: #f8f8e8;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.replay-entry:hover { background: #164850; }
+.replay-entry strong { font-size: clamp(1.05rem,2vw,1.32rem); line-height: 1.1; }
+.replay-entry small { color: #c5e7e4; font-size: .86rem; }
+.replay-entry b { margin-left: auto; color: #8cf2c5; }
+.replay-entry svg { flex: none; }
+@media (max-width: 650px) {
+  .replay-entry { display: grid; padding: .85rem; grid-template-columns: 44px 1fr; gap: .4rem .8rem; }
+  .replay-entry svg { width: 44px; }
+  .replay-entry b { grid-column: 2; margin: 0; font-size: .87rem; }
+  .replay-entry small { font-size: .79rem; margin-top: .28rem; }
+  .replay-entry strong { display: block; }
+  .terminal { grid-row: 3; }
+}

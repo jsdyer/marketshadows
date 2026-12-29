@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b2531">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Replay the rise of cruise stocks in Robinhood holder counts in March 2020. Compare historical tickers by day and export the observations.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Robintrack Replay · Historical Robinhood holder counts | Market Shadows</title>
+  <link rel="canonical" href="https://coolcode.ca/marketshadows/robintrack/">
+  <link rel="icon" type="image/svg+xml" href="../tool-icon.svg">
+  <link rel="stylesheet" href="./replay.css">
+  <link rel="preload" as="fetch" crossorigin href="./starter.json">
+  <script type="module" src="./replay.mjs"></script>
+  <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+  <a class="skip" href="#robintrack-race">Skip to replay</a>
+  <main class="replay">
+    <header class="intro">
+      <nav aria-label="Breadcrumb"><a href="../">Market Shadows</a> / <strong>Robintrack Replay</strong></nav>
+      <h1 id="headline">Three cruise lines passed Amazon.</h1>
+      <p id="deck">On March 25, 2020, each had more holders on Robinhood than Amazon did.</p>
+      <svg id="liner" viewBox="0 0 280 140" role="img" aria-label="A cruise ship at sunset">
+        <circle cx="200" cy="64" r="48" fill="#ffab67"/>
+        <path d="M142 70h120M154 80h112M45 52H3m75-18H37m99-15h-26m4 40H70" fill="none" stroke="#0b2531" stroke-width="4"/>
+        <path d="M7 44h26m34-17H34m79 11H91M47 57H22" stroke="#46717c" stroke-width="3" fill="none"/>
+        <path d="M80 69 72 41h25l9 28zm40 0-7-28h25l8 28z" fill="#fa9a5b"/>
+        <path d="M71 41h26m15 0h26" stroke="#b5cbd1" stroke-width="6"/>
+        <path d="M41 92V76h12V65h12V55h96l18 20h23l9 15z" fill="#eaf2df"/>
+        <path d="M82 63h72M62 72h101M53 81h130" stroke="#0b2531" stroke-width="5" stroke-dasharray="8 4"/>
+        <path d="M21 90c94-1 148 2 221-15l-33 41H42z" fill="#72ebc2"/>
+        <path d="M52 100H206" stroke="#0b2531" stroke-width="5" stroke-dasharray="5 7"/>
+        <path d="M5 117h250" stroke="#0b2531" stroke-width="7"/>
+        <path d="M2 115h240M20 123h76m11 0h57m10 0h88m-81 9h40m-164 0h80" stroke="#72ebc2" stroke-width="3" fill="none"/>
+      </svg>
+    </header>
+
+    <section id="robintrack-race" class="stage" aria-labelledby="measure">
+      <div class="stage-top">
+        <div><h2 id="measure">Robinhood holders by ticker</h2><p id="window">Feb 19 – Mar 25, 2020 · UTC</p></div>
+        <a href="#compare">Change tickers ↓</a>
+      </div>
+      <p id="notice" role="status" hidden></p>
+      <div id="fallback">
+        <p><strong>March 25, 2020</strong> · Carnival 153,397 · Norwegian 119,633 · Royal Caribbean 112,778 · Amazon 111,161</p>
+        <p>Norwegian started at 1,004 holders on February 19. <a href="./starter.json">See the 36 daily observations</a>.</p>
+        <noscript>Enable JavaScript to replay the dates and choose tickers.</noscript>
+      </div>
+      <div id="interactive" hidden>
+        <div class="views">
+          <div class="race">
+            <div class="transport">
+              <button class="primary" id="play" type="button">Replay</button>
+              <div class="step">
+                <button id="prev" type="button" aria-label="Previous day">‹</button>
+                <time id="day"></time>
+                <button id="next" type="button" aria-label="Next day">›</button>
+              </div>
+            </div>
+            <ol id="bars" aria-label="Holder counts on the selected day"></ol>
+            <div class="timeline">
+              <label class="sr" for="scrub">Replay date</label>
+              <input type="range" id="scrub" min="0" step="1" value="0">
+              <div class="bounds"><button type="button" id="first"></button><button type="button" id="last"></button></div>
+            </div>
+            <p id="moment"></p>
+          </div>
+          <div id="plot-wrap">
+            <h3>Daily holder counts <small>Tap a day to inspect</small></h3>
+            <svg id="plot" role="img" aria-label="Timeline of daily holder counts"></svg>
+            <a href="#evidence" id="row-link">View the selected day in the table ↓</a>
+          </div>
+        </div>
+        <div id="controls">
+          <div id="milestones" aria-label="Jump to a date"></div>
+          <div class="actions">
+            <button type="button" id="share">Copy link</button>
+            <button type="button" id="csv">Save CSV ↓</button>
+          </div>
+        </div>
+        <input id="copy-url" readonly aria-label="Select and copy comparison link" hidden>
+        <p id="feedback" role="status"></p>
+      </div>
+      <p class="footnote">Historical counts from <a href="#method">Robintrack</a>. A holder counts once per ticker, whatever the size of the holding. Free to use, no account or ads.</p>
+    </section>
+
+    <section class="paper" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">Run your own replay</h2>
+      <p id="coverage" role="status">Loading the archive…</p>
+      <div class="presets" id="presets"></div>
+      <form id="robintrack-tickers" autocomplete="off" hidden>
+        <div>
+          <label for="symbols">Ticker symbols <span id="limit"></span></label>
+          <input id="symbols" placeholder="NCLH, AMZN" type="text" aria-describedby="tips" autocapitalize="characters" spellcheck="false" maxlength="180">
+          <small id="tips">Type one symbol or separate several with commas.</small>
+        </div>
+        <label>From <input type="date" id="start" required></label>
+        <label>To <input type="date" id="end" required></label>
+        <button type="submit" class="primary" id="apply">Compare ↑</button>
+        <div class="edits">
+          <button type="button" id="reset">Clear symbols</button>
+          <button type="button" id="full">Use full archive</button>
+        </div>
+        <div id="matches" aria-label="Matching symbols"></div>
+        <p id="errors" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="paper" id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Check the numbers</h2>
+      <p id="evidence-info">Last recorded value for each UTC date. Open the <a href="./starter.json">daily data</a>.</p>
+      <div id="stats"></div>
+      <details id="table-details" hidden>
+        <summary>Daily rows and links</summary>
+        <div class="scroll" role="region" tabindex="0" aria-label="Daily holder counts, scroll horizontally for more symbols">
+          <table><caption id="caption"></caption><thead id="cols"></thead><tbody id="rows"></tbody></table>
+        </div>
+      </details>
+      <details id="method">
+        <summary>Where the counts come from</summary>
+        <p><a href="https://robintrack.net/">Robintrack</a> archived the number of Robinhood users who held each ticker. The <a href="https://robintrack.net/data-download">original data download</a> lists observations in individual ticker files. Check <code>timestamp</code> and <code>users_holding</code> in the CSV for each symbol. We take the final available observation per UTC date, including weekends. Observation times can vary by ticker and day.</p>
+        <p>Ranks cover only the selected symbols. Counts can overlap across tickers. A jump tells you how the count changed. It says nothing about how many shares traded, how much someone invested, the stock price or why a holder chose it. Tickers can change or be reused. Check the original period before comparing companies.</p>
+        <p>The chart leaves gaps when a value is missing. A reported zero is a real observation. Changes use the selected start and end dates only. For example, 119,633 Norwegian holders on March 25 minus 1,004 on February 19 gives 118,629 more holders in 35 days. These dates are in 2020.</p>
+        <p>For the longer history we use the <a href="https://github.com/GonzaloGarciaContreras/P1-Robintrack/tree/b1b3d4e7e0d2907af31ef9bda4c55b4056ffabe6/data/rawdata_robin_all/popularity_export">Robintrack export in GonzaloGarciaContreras/P1-Robintrack</a>, supplemented by a March 2020 snapshot for symbols absent from the later export. The March snapshot stops at March 25 here. The final day of either file may have fewer observations. These are historical counts with no live updates.</p>
+        <p id="edition"></p>
+        <p>This historical archive is separate from the <a href="../">Canadian short-sale report reader</a>. Searches run in your browser. It downloads groups of public tickers from CoolCode. A shared link includes your selected symbols and dates.</p>
+      </details>
+    </section>
+    <aside class="trail">
+      <h2>More from the archives</h2>
+      <a href="/telecompulse/long-distance/">Long-distance calls →</a>
+      <a href="/tariffbench/bc-hydro-history/">BC Hydro history →</a>
+    </aside>
+    <footer><a href="../">← Market Shadows</a><a href="https://github.com/jsdyer/marketshadows">Source code</a><a href="/report/?tool=marketshadows">Report an issue</a><span>By Jeffrey Dyer</span></footer>
+  </main>
+</body>
+</html>
