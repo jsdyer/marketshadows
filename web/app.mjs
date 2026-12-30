@@ -60,7 +60,7 @@ function syncControls() {
   $('workspace').hidden = !reports.length;
   for (const key of Object.keys(labels)) $('view-' + key).setAttribute('aria-pressed', String(type === key));
   const corrections = type === 'corrections';
-  $('market-title').textContent = corrections ? 'Trading corrections' : 'Securities';
+  $('market-title').textContent = labels[type];
   $('filter-label').textContent = corrections ? 'Period when trade occurred' : 'Listing market';
   $('query-label').textContent = corrections ? 'Security symbol' : 'Symbol or name';
   $('correction-note').hidden = !corrections;
@@ -103,7 +103,11 @@ function renderTable() {
   const pages = Math.max(1, Math.ceil(count / pageSize));
   page = Math.min(page, pages - 1);
   $('results-status').textContent = report ? `${count.toLocaleString('en-CA')} of ${report.rows.length.toLocaleString('en-CA')} rows` : '';
-  $('report-meta').textContent = report ? `${dateLabel(report)}${report.sheet ? ` · ${report.sheet}` : ''}${report.skipped ? ` · ${report.skipped} incomplete rows skipped` : ''}` : '';
+  const customSort = sort !== fields[type][0].key;
+  const options = [exchange, customSort && $('sort').selectedOptions[0].textContent].filter(Boolean);
+  $('active-filters').textContent = options.length ? ' · ' + options.join(' · ') : '';
+  $('reset').hidden = !($('search').value || options.length);
+  $('report-meta').textContent = report ? `${dateLabel(report)}${orderedReports().length > 1 ? ' · ' + report.name : ''}${report.sheet ? ` · ${report.sheet}` : ''}${report.skipped ? ` · ${report.skipped} incomplete rows skipped` : ''}` : '';
   $('report-meta').hidden = !report;
   $('table').hidden = !count;
   $('empty').hidden = Boolean(count);
@@ -122,13 +126,19 @@ function renderTable() {
   }
   $('head').replaceChildren(headers);
   const rows = document.createDocumentFragment();
+  // On narrow displays each value sits beside its own column label.
+  const cell = (column, value, cls) => {
+    const td = element('td', value, cls);
+    td.dataset.field = headers.children[column].textContent;
+    return td;
+  };
   for (const row of filtered.slice(page * pageSize, (page + 1) * pageSize)) {
     const entry = element('tr');
     const identity = element('th');
     identity.scope = 'row';
     if (corrections) {
       identity.textContent = row.symbol;
-      entry.append(identity, element('td', row.tradePeriod), element('td', number(row.adjustment, shownFields[0]), 'num'));
+      entry.append(identity, cell(1, row.tradePeriod), cell(2, number(row.adjustment, shownFields[0]), 'num'));
       rows.append(entry);
       continue;
     }
@@ -137,14 +147,15 @@ function renderTable() {
       $('rows').querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
       select.setAttribute('aria-pressed', 'true');
       renderSeries();
-      if (matchMedia('(max-width: 860px)').matches) $('compare-title').scrollIntoView({ block: 'start' });
+      $('compare-title').focus({preventScroll: true});
+      $('compare-title').scrollIntoView({ block: matchMedia('(max-width: 860px)').matches ? 'start' : 'nearest' });
     });
     select.className = 'symbol';
     select.setAttribute('aria-label', `Compare ${row.symbol} on ${row.market}`);
     select.setAttribute('aria-pressed', String(Boolean(selected && rowKey(row) === rowKey(selected))));
     identity.append(select, element('span', row.name, 'company'));
-    entry.append(identity, element('td', row.market));
-    for (const field of shownFields) entry.append(element('td', number(row[field.key], field), 'num'));
+    entry.append(identity, cell(1, row.market));
+    for (const [i, field] of shownFields.entries()) entry.append(cell(i + 2, number(row[field.key], field), 'num'));
     rows.append(entry);
   }
   $('rows').replaceChildren(rows);
@@ -319,6 +330,11 @@ async function loadFiles(files) {
   $('issues').replaceChildren(...issues.map(issue => element('li', issue)));
   $('issues').hidden = !issues.length;
   syncControls();
+  if (loaded.length && !issues.length) {
+    $('options').open = false;
+    $('market-title').focus({ preventScroll: true });
+    $('market-title').scrollIntoView({ block: 'start' });
+  }
   return loaded.length;
 }
 
@@ -366,6 +382,26 @@ for (const key of Object.keys(labels)) $('view-' + key).addEventListener('click'
   reportId = '';
   page = 0;
   syncControls();
+});
+$('reset').addEventListener('click', () => {
+  $('search').value = '';
+  $('exchange').value = '';
+  $('sort').value = fields[type][0].key;
+  page = 0;
+  renderTable();
+  if (type !== 'corrections') renderMovers();
+  $('search').focus();
+});
+$('search').addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.isComposing || !filtered.length) return;
+  event.preventDefault();
+  if (filtered.length === 1 && type !== 'corrections') $('rows').querySelector('.symbol').click();
+  else $('table').focus();
+});
+$('back-results').addEventListener('click', () => {
+  const target = $('rows').querySelector('.symbol[aria-pressed="true"]') || $('search');
+  target.focus({preventScroll: true});
+  target.scrollIntoView({block: 'center'});
 });
 $('report').addEventListener('change', () => {
   reportId = $('report').value;

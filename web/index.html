@@ -9,41 +9,28 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src https://coolcode.ca/marketshadows/tool-icon.svg https://coolcode.ca/assets/catalogue-marks.webp; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'">
   <title>Canadian Short Sales and Short Positions · CoolCode</title>
   <link rel="icon" type="image/svg+xml" href="./tool-icon.svg">
-<link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+<link rel="stylesheet" href="./style.css?v=compact1">
+  <script type="module" src="./app.mjs?v=compact1"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/marketshadows/">
 </head>
 <body>
   <a class="skip" href="#workbench">Skip to reports</a>
   <header class="mast">
-    <div class="wrap top"><a href="https://coolcode.ca/" class="brand"><span aria-hidden="true">&gt;_</span> CoolCode.ca</a><a href="#about">About these reports</a></div>
     <div class="wrap hero">
-      <div>
-        <h1>Market<br> Shadows<span>.</span></h1>
-        <p>Explore Canada’s short sale trading and reported positions. Open the reports you want to compare, then follow a security across reporting dates.</p>
-      </div>
-      <aside class="terminal" aria-label="File privacy">
-        <div class="terminal-top"><span class="lamp" aria-hidden="true"></span> Local report workspace</div>
-        <dl><div><dt>Input</dt><dd>CSV · XLS · XLSX</dd></div><div><dt>Processing</dt><dd>This browser tab</dd></div><div><dt>Storage</dt><dd>Cleared when you leave</dd></div></dl>
-      </aside>
-      <a class="replay-entry" href="./robintrack/">
-        <svg viewBox="0 0 68 52" width="62" height="48" aria-hidden="true">
-          <path fill="#f1a257" d="M23 4h7v10h-7zm11 0h7v10h-7z"/>
-          <path fill="#ffffea" d="M16 11h32l6 13-43 3zM4 30l61-7-14 17H11z"/>
-          <path fill="none" stroke="#17363c" stroke-width="3" stroke-dasharray="5 3" d="M19 16h26M17 22h30"/>
-          <path fill="none" stroke="#6dedc4" stroke-width="3" d="M1 45q5-5 11 0t11 0 11 0 11 0 11 0 11 0"/>
-        </svg>
-        <span><strong>Three cruise lines passed Amazon</strong><small>Replay Robinhood holder counts from March 2020. No file needed.</small></span>
-        <b>Robintrack Replay →</b>
-      </a>
+      <div><h1>Market Shadows<span>.</span></h1>
+      <p>Canadian short sales and short positions</p></div>
+      <img width="58" height="58" src="./tool-icon.svg" alt="">
     </div>
   </header>
 
   <main id="workbench" class="wrap main">
     <section class="panel intake" id="drop-zone" aria-labelledby="intake-title">
-      <div><h2 id="intake-title">Open a market report</h2><p>Drop CIRO’s trading summary, trading corrections CSV or short-position workbook here. Open two summaries or position reports of the same type to rank changes between dates.</p></div>
-      <div class="actions"><input id="file" type="file" accept=".csv,.xls,.xlsx" multiple hidden><button id="pick" type="button" class="primary">Choose files</button><a href="#get-reports">Find the reports ↓</a></div>
+      <div><h2 id="intake-title">Open a CIRO report</h2>
+        <p>Drop CSV, XLS or XLSX files here.</p></div>
+      <div class="actions"><input id="file" type="file" accept=".csv,.xls,.xlsx" multiple hidden><button id="pick" type="button" class="primary">Choose files</button>
+        <a href="https://www.ciro.ca/markets/reports-statistics-and-other-information/short-sale-trading-statistics-and-reports" target="_blank" rel="noopener">Get reports ↗</a></div>
+      <p class="privacy"><span class="lamp" aria-hidden="true"></span>Files stay in this tab. Closing it clears them.</p>
       <details class="paste-panel">
         <summary>Paste rows from a report</summary>
         <form id="paste-form">
@@ -54,27 +41,47 @@
           <button id="paste-open" type="submit">Open pasted rows</button>
         </form>
       </details>
+      <nav aria-label="Report help"><a href="#about">About these reports</a><a href="#get-reports">Download help</a></nav>
       <p id="import-status" class="notice" role="status" aria-live="polite" hidden></p>
       <ul id="issues" class="issues" hidden></ul>
       <noscript><p>Enable JavaScript in your browser to read a report locally.</p></noscript>
     </section>
 
+    <a class="replay-entry" href="./robintrack/">
+        <svg viewBox="0 0 68 52" width="62" height="48" aria-hidden="true">
+          <path fill="#f1a257" d="M23 4h7v10h-7zm11 0h7v10h-7z"/>
+          <path fill="#ffffea" d="M16 11h32l6 13-43 3zM4 30l61-7-14 17H11z"/>
+          <path fill="none" stroke="#17363c" stroke-width="3" stroke-dasharray="5 3" d="M19 16h26M17 22h30"/>
+          <path fill="none" stroke="#6dedc4" stroke-width="3" d="M1 45q5-5 11 0t11 0 11 0 11 0 11 0 11 0"/>
+        </svg>
+      <span>
+        <strong>Three cruise lines passed Amazon</strong>
+        <small class="replay-answer">Norwegian had <b>119,633</b> holders on Robinhood on March 25, 2020. Amazon had <b>111,161</b>.</small>
+        <span class="replay-cta">Robintrack Replay →</span>
+      </span>
+    </a>
     <div id="workspace" hidden>
       <div class="work-grid">
         <section class="panel market" aria-labelledby="market-title">
-          <div class="head-row"><div><h2 id="market-title">Securities</h2><p id="results-status" aria-live="polite"></p></div><button id="export" type="button">Export filtered CSV</button></div>
-          <div class="views" aria-label="Report type">
-            <button type="button" id="view-trading" aria-pressed="true">Short sale trading</button>
-            <button type="button" id="view-corrections" aria-pressed="false">Trading corrections</button>
-            <button type="button" id="view-position" aria-pressed="false">Short positions</button>
+          <div class="head-row"><div><h2 id="market-title" tabindex="-1">Securities</h2><p id="results-status" aria-live="polite"></p></div><button id="export" type="button" title="Export filtered results">Save CSV</button></div>
+          <div class="lookup">
+            <label><span id="query-label">Symbol or name</span><input id="search" type="search" enterkeyhint="search" autocomplete="off" maxlength="95" placeholder="e.g. TSX symbol"></label>
+            <button id="reset" type="button" hidden>Reset</button>
           </div>
-          <div class="controls">
-            <label>Report<select id="report"></select></label>
-            <label><span id="query-label">Symbol or name</span><input id="search" type="search" autocomplete="off" maxlength="95" placeholder="e.g. TSX symbol"></label>
-            <label><span id="filter-label">Listing market</span><select id="exchange"><option value="">All markets</option></select></label>
-            <label>Sort<select id="sort"></select></label>
-          </div>
-          <p id="correction-note" hidden>The report dates tell you when corrections were submitted. Each row gives the period of the original trade. A positive adjustment adds shares to that period’s short-traded volume. A negative adjustment removes shares.</p>
+          <details id="options">
+            <summary>Reports &amp; filters <span id="active-filters"></span></summary>
+            <div class="views" aria-label="Report type">
+              <button type="button" id="view-trading" aria-pressed="true">Short sale trading</button>
+              <button type="button" id="view-corrections" aria-pressed="false">Trading corrections</button>
+              <button type="button" id="view-position" aria-pressed="false">Short positions</button>
+            </div>
+            <div class="controls">
+              <label>Report<select id="report"></select></label>
+              <label><span id="filter-label">Listing market</span><select id="exchange"><option value="">All markets</option></select></label>
+              <label>Sort<select id="sort"></select></label>
+            </div>
+          </details>
+          <p id="correction-note" class="fine" hidden>Each correction adds (+) or removes (−) shares for the trade period shown. Report dates mark submission.</p>
           <p id="report-meta" class="fine"></p>
           <div id="empty" class="empty" hidden></div>
           <div id="table" class="scroll-table" tabindex="0" aria-label="Securities table"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
@@ -82,13 +89,14 @@
         </section>
         <aside class="side">
           <section class="panel compare" aria-labelledby="compare-title">
-            <h2 id="compare-title">Compare dates</h2>
+            <h2 id="compare-title" tabindex="-1">Compare dates</h2>
             <p id="compare-empty">Select a security to compare its observations across your reports.</p>
             <div id="compare" hidden>
               <h3 id="compare-symbol"></h3><p id="compare-name" class="fine"></p>
               <label for="metric">Measure</label><select id="metric"></select>
-              <p id="comparison-tip" class="fine"></p>
               <ol id="chart" aria-label="Report observations"></ol>
+              <p id="comparison-tip" class="fine"></p>
+              <button id="back-results" type="button">Back to results</button>
               <button id="export-series" type="button">Export comparison CSV</button>
             </div>
           </section>
@@ -115,8 +123,13 @@
     </div>
 
     <section id="about" class="method" aria-labelledby="about-title">
-      <h2 id="about-title">Reading the reports</h2>
+      <h2 id="about-title">About these reports</h2>
+      <p>Open a CIRO trading summary, trading corrections CSV or short-position workbook. To rank changes, open two summaries or two position reports from different dates.</p>
       <div class="method-grid">
+        <aside class="terminal" aria-label="File privacy">
+          <div class="terminal-top"><span class="lamp" aria-hidden="true"></span> Local report workspace</div>
+        <dl><div><dt>Input</dt><dd>CSV · XLS · XLSX</dd></div><div><dt>Processing</dt><dd>This browser tab</dd></div><div><dt>Storage</dt><dd>Cleared when you leave</dd></div></dl>
+        </aside>
         <div><h3>Short sale trading</h3><p>Activity marked short during a half-month period. The share of traded volume uses total reported trading volume as its denominator.</p></div>
         <div><h3>Short positions</h3><p>Aggregate shares short on a reporting date, with the published change since the prior report. Compare like reports and check the original filing dates.</p></div>
         <div id="get-reports"><h3>Get the original files</h3><p>On CIRO’s site, open Markets → Reports, Statistics and Other Information → Short Sale Trading Statistics and Reports. Choose the Summary, Corrections or Consolidated Short Position section and download a report. Keep their original filenames so the dates travel with your exports.</p><a href="https://www.ciro.ca/markets/reports-statistics-and-other-information/short-sale-trading-statistics-and-reports" target="_blank" rel="noopener">Download CIRO reports ↗</a></div>

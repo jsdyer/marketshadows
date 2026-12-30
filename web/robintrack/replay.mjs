@@ -166,6 +166,12 @@ function updateBars(row) {
     else if (ahead.length) sentence = 'Carnival is ' + fmt(row.CCL-row.AMZN) + ' holders above Amazon. The other two are still behind.';
     else sentence = 'Amazon leads Carnival by ' + fmt(row.AMZN-row.CCL) + ' holders.';
   } else if (!first) sentence = 'No counts reported on this day. Try another date.';
+  else if (active.symbols.length === 1) {
+    const start = rows[0][first];
+    const delta = start == null ? null : row[first] - start;
+    if (pointer === 0 || delta == null) sentence = 'Last observation on this UTC date.';
+    else sentence = (delta === 0 ? 'No change' : fmt(Math.abs(delta)) + (delta > 0 ? ' more holders' : ' fewer holders')) + ' since ' + dateLabel(rows[0].date) + '.';
+  }
   else if (!second) sentence = label(first) + ' is the only ticker with a count on this date.';
   else if (row[first] === row[second]) sentence = label(first) + ' and ' + label(second) + ' share the lead.';
   else sentence = label(first) + ' leads ' + label(second) + ' by ' + fmt(row[first]-row[second]) + ' holders.';
@@ -251,6 +257,8 @@ function renderDay(i) {
   const day = dateLabel(row.date);
   $('day').textContent = day;
   $('day').dateTime = row.date;
+  $('selected-day').textContent = day + ' · Robinhood holders · ' + active.symbols.map(k =>
+    k + ' ' + (row[k] == null ? 'No data' : fmt(row[k]))).join(' · ');
   $('scrub').value = i;
   $('scrub').setAttribute('aria-valuetext',day);
   $('prev').disabled = i === 0;
@@ -373,10 +381,12 @@ function render() {
   inStory = isSame(story,active);
   $('fallback').hidden = true;
   $('interactive').hidden = false;
-  $('headline').textContent = inStory ? 'Three cruise lines passed Amazon.' : 'Which ticker had the most holders?';
+  $('share').hidden = false;
+  $('headline').textContent = inStory ? 'Three cruise lines passed Amazon.'
+    : symbols.length < 3 ? symbols.map(label).join(' vs. ') : symbols.length + ' tickers compared';
   $('liner').toggleAttribute('hidden', !inStory);
-  $('deck').textContent = inStory ? 'On March 25, 2020, each had more holders on Robinhood than Amazon did.' :
-    'Compare Robinhood holder counts for ' + symbols.join(', ') + '.';
+  $('deck').textContent = inStory ? 'Each had more Robinhood holders on March 25, 2020.' :
+    'Historical user counts. Holding sizes are unknown.';
   $('window').textContent = interval(from,to) + ' · UTC';
   $('scrub').max = rows.length-1;
   $('scrub').disabled = rows.length===1;

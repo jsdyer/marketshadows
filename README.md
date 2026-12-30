@@ -10,6 +10,9 @@ Open a CIRO corrections CSV to see the signed change in shares for the original 
 
 ## Canadian short-sale reports
 
+Choose or drop a file, or expand **Paste rows from a report**. The reader opens the results directly. Search by symbol and press Enter on a single trading or position match to see its dated values. **Back to results** returns to that security. On phones each value has a label, including the signed correction for its original trade period. **Reports & filters** holds file selection, report type, market or trade period and sorting. The active filters stay visible when closed. **Reset** keeps your files.
+
+
 Market Shadows recognizes the standard English CIRO summary CSV and position XLS files, and XLSX exports of the same tables. It opens up to 24 files (12 MiB each), including reports from several dates. For files, the report date comes from the filename when available, and the files panel lets you enter the end date manually. Duplicate files are detected by SHA-256. Only files and values you supply are represented.
 
 Search by security symbol or company name, filter by listing market, and select a row to compare dates. Short sale trading includes volume and the reported share of trading volume. Consolidated positions show reported shares short at a date and the net change in the source. Comparisons match symbol and listing market. Check issuer identities and corporate actions in the original records. A blank observation means the corresponding value or unambiguous record was unavailable. Exports retain the report filename and date. Trading corrections have a dedicated view. Each signed share adjustment belongs to the original trade period on its row. The filename dates identify the period of submission. Search by symbol, filter by trade period, and export both periods. A recognized header with no entries opens as an empty report. [CIRO report downloads](https://www.ciro.ca/markets/reports-statistics-and-other-information/short-sale-trading-statistics-and-reports)
@@ -17,6 +20,8 @@ Search by security symbol or company name, filter by listing market, and select 
 Inputs are read locally in a browser worker and stay in tab memory. No CIRO data is bundled, harvested, or served by this repo. Users can export the current analysis locally. The workbook parser uses a same-origin copy of SheetJS Community Edition under Apache 2.0. CoolCode counts page opens by tool ID. Uploaded file contents and names stay in the browser.
 
 ## Robintrack Replay
+
+The ship illustration opens the historical archive without loading a CIRO file. The home preview compares Norwegian and Amazon for March 25, 2020 from `web/robintrack/starter.json`. Keep the displayed counts in sync with the replay fallback and its tests when changing the featured date. Saved comparisons name the selected pair, show their counts and provide a copy link beside the date controls. The evidence table also lists the selected day’s values in a line that wraps on small screens.
 
 [Watch the cruise lines](https://coolcode.ca/marketshadows/robintrack/) or [compare Norwegian and Amazon on March 24](https://coolcode.ca/marketshadows/robintrack/?symbols=NCLH,AMZN&from=2020-02-19&to=2020-03-25&date=2020-03-24). Click Replay or move the date slider. Each bar shows the last observation for one UTC date. The line chart uses the same values. Selecting a bar label opens its dated row. A CSV download includes the whole selected date range. Copy link keeps the selected symbols, range and day. Changing filters or moving the slider does not record another page open.
 

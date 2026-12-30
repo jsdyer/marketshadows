@@ -10,9 +10,9 @@
   <title>Robintrack Replay · Historical Robinhood holder counts | Market Shadows</title>
   <link rel="canonical" href="https://coolcode.ca/marketshadows/robintrack/">
   <link rel="icon" type="image/svg+xml" href="../tool-icon.svg">
-  <link rel="stylesheet" href="./replay.css">
+  <link rel="stylesheet" href="./replay.css?v=compact1">
   <link rel="preload" as="fetch" crossorigin href="./starter.json">
-  <script type="module" src="./replay.mjs"></script>
+  <script type="module" src="./replay.mjs?v=compact1"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
 <body>
@@ -40,8 +40,13 @@
     <section id="robintrack-race" class="stage" aria-labelledby="measure">
       <div class="stage-top">
         <div><h2 id="measure">Robinhood holders by ticker</h2><p id="window">Feb 19 – Mar 25, 2020 · UTC</p></div>
-        <a href="#compare">Change tickers ↓</a>
+        <div class="actions">
+          <a href="#compare">Change tickers ↓</a>
+          <button type="button" id="share" hidden>Copy link</button>
+        </div>
       </div>
+      <input id="copy-url" readonly aria-label="Select and copy comparison link" hidden>
+      <p id="feedback" role="status"></p>
       <p id="notice" role="status" hidden></p>
       <div id="fallback">
         <p><strong>March 25, 2020</strong> · Carnival 153,397 · Norwegian 119,633 · Royal Caribbean 112,778 · Amazon 111,161</p>
@@ -60,12 +65,12 @@
               </div>
             </div>
             <ol id="bars" aria-label="Holder counts on the selected day"></ol>
+            <p id="moment"></p>
             <div class="timeline">
               <label class="sr" for="scrub">Replay date</label>
               <input type="range" id="scrub" min="0" step="1" value="0">
               <div class="bounds"><button type="button" id="first"></button><button type="button" id="last"></button></div>
             </div>
-            <p id="moment"></p>
           </div>
           <div id="plot-wrap">
             <h3>Daily holder counts <small>Tap a day to inspect</small></h3>
@@ -76,12 +81,9 @@
         <div id="controls">
           <div id="milestones" aria-label="Jump to a date"></div>
           <div class="actions">
-            <button type="button" id="share">Copy link</button>
             <button type="button" id="csv">Save CSV ↓</button>
           </div>
         </div>
-        <input id="copy-url" readonly aria-label="Select and copy comparison link" hidden>
-        <p id="feedback" role="status"></p>
       </div>
       <p class="footnote">Historical counts from <a href="#method">Robintrack</a>. A holder counts once per ticker, whatever the size of the holding. Free to use, no account or ads.</p>
     </section>
@@ -114,6 +116,8 @@
       <div id="stats"></div>
       <details id="table-details" hidden>
         <summary>Daily rows and links</summary>
+        <p id="selected-day"></p>
+        <a href="#robintrack-race">Back to replay ↑</a>
         <div class="scroll" role="region" tabindex="0" aria-label="Daily holder counts, scroll horizontally for more symbols">
           <table><caption id="caption"></caption><thead id="cols"></thead><tbody id="rows"></tbody></table>
         </div>
