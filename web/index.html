@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Open Canadian short sale and short position reports locally, search securities and compare reporting dates. Replay Robintrack’s archived holder counts too.">
+  <meta name="description" content="Open Canadian short sale and short position reports locally, search securities and compare reporting dates. Compare ticker symbols across exchanges and replay Robintrack’s archived holder counts.">
   <meta name="theme-color" content="#18231b">
   <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src https://coolcode.ca/marketshadows/tool-icon.svg https://coolcode.ca/assets/catalogue-marks.webp; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'">
   <title>Canadian Short Sales and Short Positions · CoolCode</title>
   <link rel="icon" type="image/svg+xml" href="./tool-icon.svg">
 <link rel="stylesheet" href="./style.css?v=compact1">
-  <script type="module" src="./app.mjs?v=compact1"></script>
+  <script type="module" src="./app.mjs?v=compare2"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/marketshadows/">
 </head>
-<body>
+<body data-tool-id="marketshadows">
   <a class="skip" href="#workbench">Skip to reports</a>
   <header class="mast">
     <div class="wrap hero">
@@ -41,7 +41,7 @@
           <button id="paste-open" type="submit">Open pasted rows</button>
         </form>
       </details>
-      <nav aria-label="Report help"><a href="#about">About these reports</a><a href="#get-reports">Download help</a></nav>
+      <nav aria-label="Report help"><a id="ticker-example" rel="noopener noreferrer" href="./tickercheck/#example=BCE"><strong>One ticker, two companies? Try BCE →</strong></a><a href="#about">About these reports</a><a href="#get-reports">Download help</a></nav>
       <p id="import-status" class="notice" role="status" aria-live="polite" hidden></p>
       <ul id="issues" class="issues" hidden></ul>
       <noscript><p>Enable JavaScript in your browser to read a report locally.</p></noscript>
@@ -96,6 +96,7 @@
               <label for="metric">Measure</label><select id="metric"></select>
               <ol id="chart" aria-label="Report observations"></ol>
               <p id="comparison-tip" class="fine"></p>
+              <p class="fine"><a id="check-listing" href="./tickercheck/" target="_blank" rel="noopener noreferrer">Compare tickers in a new tab ↗</a> Check the listing date before matching a report.</p>
               <button id="back-results" type="button">Back to results</button>
               <button id="export-series" type="button">Export comparison CSV</button>
             </div>

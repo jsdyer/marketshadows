@@ -1,0 +1,27 @@
+{
+  "id": "tickercheck",
+  "title": "Ticker Check",
+  "description": "Compare Canadian and US ticker symbols by market and share class. Look up a symbol with OpenFIGI and see which identifiers change across listings.",
+  "category": "money",
+  "tags": [
+    "stocks",
+    "FIGI",
+    "OpenFIGI",
+    "tickers",
+    "share class",
+    "symbols",
+    "exchange",
+    "Canadian equities",
+    "cross-listed",
+    "CDR"
+  ],
+  "icon": "chart-candlestick",
+  "url": "/tickercheck/",
+  "source": "https://github.com/jsdyer/tickercheck",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "mixed",
+    "detail": "Selected dated OpenFIGI records and on-demand identifier lookups."
+  }
+}

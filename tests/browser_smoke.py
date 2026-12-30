@@ -11,6 +11,7 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
     page = browser.new_page(viewport={"width": 390, "height": 850})
     page.goto(sys.argv[1])
+    expect(page.locator("#ticker-example")).to_have_attribute("href", "./tickercheck/#example=BCE")
     for width in (320, 390, 1240):
         page.set_viewport_size({"width": width, "height": 844})
         assert page.locator("h1").bounding_box()["height"] < 54
@@ -51,12 +52,20 @@ with sync_playwright() as playwright:
     page.locator("#search").press("Enter")
     expect(page.locator("#compare-symbol")).to_have_text("SYN.A · TSX")
     expect(page.locator("#chart")).to_contain_text("54,000")
+    # Unrecognised rows must never pass pasted values to the ticker tool.
+    expect(page.locator("#check-listing")).to_have_attribute("href", "./tickercheck/")
+    expect(page.locator("#ticker-example")).to_have_attribute("target", "_blank")
     expect(page.locator("#compare-title")).to_be_focused()
     page.locator("#back-results").click()
     expect(page.locator("#rows .symbol").first).to_be_focused()
     page.locator("#reset").click()
     expect(page.locator("#results-status")).to_have_text("2 of 2 rows")
     page.locator("#clear").click()
+    expect(page.locator("#ticker-example")).to_have_attribute("target", "_self")
+    page.locator("#ticker-example").click()
+    expect(page.locator("#company")).to_contain_text("BEACON ENERGY")
+    expect(page.locator("#conclusion")).to_contain_text("Different share classes")
+    page.goto(sys.argv[1])
     expect(page.locator("#workspace")).to_be_hidden()
     page.locator(".replay-entry").click()
     for filename, selector, attr in [

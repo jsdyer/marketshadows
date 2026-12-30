@@ -6,6 +6,7 @@
 
 <!-- coolcode:guide -->
 Open a CIRO corrections CSV to see the signed change in shares for the original trade period. In Robintrack Replay, watch Norwegian Cruise Line climb from 1,004 to 119,633 holders in 35 days. These are historical user counts.
+Open Ticker Check to see how BCE can refer to two different companies. Select RY to compare Royal Bank listings in Canada and the US.
 <!-- /coolcode:guide -->
 
 ## Canadian short-sale reports
@@ -46,3 +47,13 @@ Changes between reports ranks matching securities by absolute movement, increase
 
 
 With the server running, open `http://localhost:8000/robintrack/`. Run `CHROMIUM_PATH=/path/to/chrome python3 tests/browser_smoke.py http://localhost:8000/` with Playwright installed. It exercises the CIRO import, nested route, date navigation, missing data, export, shareable comparison and compact replay fallback. After tests pass, push to `main` to run the Pages build (or manually dispatch the Pages workflow). Check both public URLs and a saved comparison after publication.
+
+## Ticker Check
+
+Try [BCE in Canada and London](https://coolcode.ca/marketshadows/tickercheck/#example=BCE). Check the exchange, issuer and share-class identifiers before comparing a pair of symbols. The saved example describes records returned on the displayed date. It does not establish which company used a symbol in an older CIRO or Robintrack report.
+
+CIRO report details can open a saved example in a separate tab for a matching symbol. Only the example ID travels in the link. No report is transmitted. Ticker Check sends the entered ticker, exchange and currency to OpenFIGI through CoolCode only when you request a live lookup.
+
+Edit presets and the dated sample reference in `merged/tickercheck/web/config.mjs`. Follow the [section guide](merged/tickercheck/README.md) for collecting additional examples and retaining previous editions. Keep the public ticker list in `web/app.mjs` limited to the saved examples. Check the BCE comparison and the starter links from reports after any change.
+
+Run `python3 scripts/build.py` from the repository root to build the parent and the section together. Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v` and `python3 tests/browser_smoke.py` from `merged/tickercheck/` with Playwright and Chromium installed after building. Push to main to publish. Check the parent and `/marketshadows/tickercheck/` after deployment. CoolCode redirects the original `/tickercheck/` paths, including nested files. Keep the `tickercheck` counter ID so visits appear under Market Shadows with their own section totals.

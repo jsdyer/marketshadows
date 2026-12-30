@@ -1,6 +1,7 @@
 name: Build and publish to GitHub Pages
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -9,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -20,7 +21,17 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      - name: Check report archives and ticker listings
+        run: |
+          python3 -m unittest discover -s tests -v
+          cd merged/tickercheck
+          node --test tests/*.test.mjs
+          python3 -m unittest discover -s tests -v
       - name: Build the static application
         run: |
           if test -f requirements.txt; then
@@ -38,13 +49,16 @@ jobs:
           pip install playwright==1.58.0
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -x "$CHROMIUM_PATH"
+          python3 merged/tickercheck/tests/browser_smoke.py
           python3 -m http.server 8000 --bind 127.0.0.1 --directory dist &
           python3 tests/browser_smoke.py http://127.0.0.1:8000/
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

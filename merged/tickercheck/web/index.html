@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-theme="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="referrer" content="no-referrer">
+<title>Compare stock tickers by exchange and FIGI · CoolCode</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg">
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a href="#main" class="skip">Skip to comparison</a>
+<div class="wrap">
+<header><a id="parent-tool" href="/marketshadows/">← Market Shadows</a><nav><a href="#guide">Reading the IDs</a><a href="{{SOURCE_URL}}">Source code</a></nav></header>
+<main id="main">
+<div class="masthead">
+<div class="heading">
+<p class="kicker">Stock symbols <span>·</span> OpenFIGI</p>
+<h1>{{TITLE}}</h1>
+<p class="intro">Do two listings with the same ticker represent the same share class?</p>
+{{COMMITMENTS}}
+</div>
+<div class="machine" aria-hidden="true"></div>
+</div>
+<section class="options" aria-label="Lookup">
+<form autocomplete="off">
+<label>Symbol<input id="ticker" name="ticker" required maxlength="20" autocapitalize="characters" spellcheck="false" placeholder="RY"></label>
+<label>Exchange code <small>optional</small><input id="exchange" name="exchange" maxlength="10" list="codes" placeholder="Any"></label>
+<datalist id="codes"><option value="CN">Canadian composite</option><option value="CT">Toronto</option><option value="US">US composite</option><option value="UN">New York</option><option value="LN">London</option></datalist>
+<label>Currency <small>optional</small><input id="currency" name="currency" maxlength="3" list="ccy" placeholder="Any"></label>
+<datalist id="ccy"><option>CAD</option><option>USD</option><option>GBP</option><option>EUR</option></datalist>
+<button id="search">Look up with OpenFIGI</button>
+</form>
+<p class="hint">Lookup sends these fields through CoolCode’s Worker to OpenFIGI. Use OpenFIGI exchange codes or leave both filters blank for more matches.</p>
+<div id="presets" aria-label="Saved examples"><strong>Saved examples</strong></div>
+<p role="status" id="notice"></p>
+</section>
+<noscript>Enable JavaScript for the comparison or use <a href="https://www.openfigi.com/search">OpenFIGI search</a>.</noscript>
+<section id="result" aria-label="Comparison results">
+<div class="caption"><span id="edition"></span><div class="result-actions"><button id="browse" type="button" hidden>Compare with A ↓</button><a id="link" href="#example=RY">Link to this example</a></div></div>
+<div id="comparison">
+<div class="choice"><label>Record A<select id="left"></select></label><label>Record B<select id="right"></select></label></div>
+<p id="conclusion" role="status" tabindex="-1"></p>
+<div class="pair" id="company"></div>
+<div id="levels"></div>
+<section id="explorer" hidden aria-labelledby="shelf-title">
+<div class="shelf-heading">
+<h2 id="shelf-title" tabindex="-1">Compare with A</h2>
+<span id="anchor"></span>
+</div>
+<p class="explain">Choose another listing for B. Counts use the share-class IDs in these results.</p>
+<div class="class-controls">
+<div role="group" aria-label="Share class compared with A" id="classes">
+<button type="button" data-class="all" aria-pressed="true">All others <b></b></button>
+<button type="button" data-class="same" aria-pressed="false">Same <b></b></button>
+<button type="button" data-class="different" aria-pressed="false">Different <b></b></button>
+<button type="button" data-class="unknown" aria-pressed="false">Unknown <b></b></button>
+</div>
+<label id="find-label">Filter these records<input type="search" id="narrow" placeholder="Issuer, exchange or FIGI" autocomplete="off"></label>
+</div>
+<div id="match-report" role="status"></div>
+<div id="candidates"></div>
+</section>
+</div>
+<p id="limits"></p><p id="empty" hidden>No matching records. Clear the filters or check the ticker. Unlisted equities are excluded by default.</p>
+</section>
+<section class="notes" id="guide">
+<h2>How to read the identifiers</h2>
+<p>OpenFIGI assigns Financial Instrument Global Identifiers (FIGIs). The instrument FIGI identifies the individual record. A composite groups related exchange records within a market. A share-class FIGI can connect records across countries. A missing ID leaves that comparison open.</p>
+<p>Select IBM to compare a Canadian depositary receipt with the underlying company’s US stock. Then try BCE to see two different companies using the same symbol. A matching code alone says nothing about price, liquidity or whether two holdings are interchangeable.</p>
+<p>Saved examples show a selection of dated OpenFIGI v3 ticker mappings. Currency appears only as a query filter. Open a FIGI for the provider record. This tool does not provide quotes, recommendations or trade instructions.</p>
+<div class="links"><a href="https://www.openfigi.com/api/documentation">API and mapping fields</a><a href="https://www.openfigi.com/docs/terms-of-service">OpenFIGI terms</a><a href="https://coolcode.ca/marketshadows/">Canadian short positions</a></div>
+</section>
+<!-- common-use-links -->
+</main>
+<footer><a href="https://coolcode.ca/">CoolCode.ca</a> · By Jeffrey Dyer · {{ISSUE_LINK}}</footer>
+</div>
+</body></html>

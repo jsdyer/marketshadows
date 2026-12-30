@@ -1,7 +1,7 @@
 {
   "id": "marketshadows",
   "title": "Market Shadows",
-  "description": "Read CIRO short-sale data in your browser or replay historical Robinhood holder counts with Robintrack.",
+  "description": "Read Canadian short-sale reports, compare stock symbols across exchanges or replay historical Robinhood holder counts.",
   "category": "money",
   "tags": [
     "ciro",
@@ -13,7 +13,17 @@
     "robintrack",
     "robinhood",
     "cruise lines",
-    "historical stock popularity"
+    "historical stock popularity",
+    "Ticker Check",
+    "FIGI",
+    "OpenFIGI",
+    "tickers",
+    "share class",
+    "symbols",
+    "exchange",
+    "Canadian equities",
+    "cross-listed",
+    "CDR"
   ],
   "icon": "chart-candlestick",
   "url": "/marketshadows/",
@@ -22,6 +32,6 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Open CIRO reports locally or compare daily holder counts from a fixed Robintrack archive."
+    "detail": "CIRO files stay in the browser. Robintrack supplies historical counts. Compare dated OpenFIGI listings or look up a symbol on demand."
   }
 }

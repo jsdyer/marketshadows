@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 206" fill="none">
+  <defs>
+    <linearGradient id="bronze">
+      <stop stop-color="#97603a"/><stop offset=".25" stop-color="#fac670"/><stop offset=".42" stop-color="#ffedb2"/><stop offset=".61" stop-color="#e2a053"/><stop offset=".8" stop-color="#95532d"/><stop offset="1" stop-color="#f3b957"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".9" y2=".43">
+      <stop stop-color="#c0fff1" stop-opacity=".48"/><stop offset=".45" stop-color="#4fd9a8" stop-opacity=".09"/><stop offset=".72" stop-color="#5cd2b9" stop-opacity=".24"/><stop offset="1" stop-color="#98d6d2" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="tape" x2=".97" y2=".06">
+      <stop stop-color="#f5d998"/><stop offset=".65" stop-color="#ffefc9"/><stop offset=".885" stop-color="#ddb076"/><stop offset=".93" stop-color="#ffde98"/><stop offset="1" stop-color="#fff4d5"/>
+    </linearGradient>
+    <g id="gear">
+      <circle r="30" stroke="#f9b652" stroke-width="6" stroke-dasharray="5.2 4.23"/>
+      <circle r="26" stroke="#6e482d" stroke-width="4"/>
+      <circle r="25" stroke="#ffdf8a" stroke-width="5"/>
+      <path d="M0-23V23M20 11L-20-11M-20 11L20-11" stroke="#ffc564" stroke-width="5"/>
+      <circle r="9" fill="url(#bronze)" stroke="#4d3627" stroke-width="2"/>
+      <circle r="4" fill="#1a3434"/>
+    </g>
+    <path id="strip" d="M14 148 Q49 103 115 126 T215 108 Q228 84 251 84 H283"/>
+  </defs>
+  <ellipse cx="269" cy="185" rx="162" ry="14" fill="#041815" opacity=".58"/>
+  <g stroke="#062822" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M229 150V87a85 75 0 01170 0v63" fill="url(#glass)" stroke="#9be5d1"/>
+    <path d="M241 81q1-29 32-48m10-5 6-2" stroke="#e6fff8" stroke-linecap="round" stroke-width="5" opacity=".86"/>
+    <path d="M388 146V89q0-31-21-46" stroke="#d5ffe5" stroke-linecap="round" stroke-width="3.5"/>
+    <path d="M252 143V79h101v64" fill="#193d36" stroke="#daa24e"/>
+    <path d="M257 143V58h52v85M333 142V71h44v71" fill="#102c2a" stroke="#875a36"/>
+    <path d="M250 112H227V83h44v59" fill="#9a6c3e"/>
+    <rect x="254" y="51" width="44" height="23" rx="3" fill="url(#bronze)"/>
+    <path d="M260 51v13m7-13v13m7-13v13m7-13v13m7-13v13" stroke="#905e30"/>
+    <path d="M252 74h51m-53 28h28" stroke="#ffbd63" stroke-width="5"/>
+    <path d="M365 75v63h11V75" fill="url(#bronze)"/>
+    <use href="#gear" transform="translate(308 104) scale(1.05)"/>
+    <use href="#gear" transform="translate(348 70) scale(.63)"/>
+    <path d="M242 139H386L401 155H226Z" fill="url(#bronze)"/>
+    <rect x="221" y="150" width="185" height="13" rx="5" fill="#653b2b"/>
+    <rect x="226" y="158" width="176" height="20" rx="5" fill="#874431"/>
+    <rect x="217" y="174" width="194" height="9" rx="4" fill="#462c23"/>
+    <rect x="283" y="157" width="63" height="18" rx="4" fill="url(#bronze)"/>
+    <path d="M289 166h3m7 0h31m7 0h3" stroke="#64432b"/>
+    <path d="M226 152H401M229 160h47m73 0h49m-174 16h182" stroke="#e8a456" stroke-width="2.4"/>
+    <rect x="222" y="141" width="183" height="9" rx="4" fill="url(#bronze)"/>
+    <path d="M225 142h177" stroke="#ffebad" stroke-width="2"/>
+    <path d="M220 184h177" stroke="#ad6339"/>
+  </g>
+  <g transform="translate(0 9)">
+    <use href="#strip" stroke="#071f1d" stroke-width="42"/>
+    <use href="#strip" stroke="#b97f44" stroke-width="36"/>
+    <use href="#strip" stroke="#88532a" stroke-dasharray="1 2" stroke-width="36"/>
+  </g>
+  <use href="#strip" stroke="#112f29" stroke-width="41"/>
+  <use href="#strip" stroke="url(#tape)" stroke-width="36"/>
+  <g stroke="#955c29" stroke-dasharray="1 5" stroke-linecap="round" stroke-width="1.75">
+    <use href="#strip" y="-14"/><use href="#strip" y="14"/>
+  </g>
+  <text fill="#103c33" font-family="monospace" font-size="20" font-weight="bold" letter-spacing="1.2">
+    <textPath href="#strip" startOffset="5%" dy="6"><tspan dy="7">RY · IBM · BCE · SHOP</tspan></textPath>
+  </text>
+  <path d="M281 65v38M287 65v38" stroke="#814c26" stroke-width="5"/>
+  <path d="M283 65v38" stroke="#f4bd68" stroke-width="4"/>
+  <path d="M170 29v20m-10-10h20M423 97v16m-8-8h16M112 171v14m-7-7h14" stroke="#f8c367" stroke-width="2.8"/>
+  <circle cx="409" cy="52" r="3" fill="#8ad8ce"/><circle cx="127" cy="74" r="3" fill="#8ad8ce"/>
+</svg>

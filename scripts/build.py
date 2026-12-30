@@ -4,6 +4,8 @@ import argparse
 from hashlib import sha256
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import tempfile
 from urllib.request import Request, urlopen
 
@@ -48,6 +50,9 @@ def build(vendor_dir):
         staging = Path(directory) / "site"
         shutil.copytree(ROOT / "web", staging)
         version_replay(staging / "robintrack")
+        section = ROOT / "merged/tickercheck"
+        subprocess.run([sys.executable, "scripts/build.py"], cwd=section, check=True)
+        shutil.copytree(section / "dist", staging / "tickercheck")
         vendor = staging / "vendor"
         vendor.mkdir()
         for name, contents in assets.items():

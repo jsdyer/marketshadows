@@ -58,6 +58,9 @@ function syncControls() {
   const report = available.find(item => item.id === reportId) || available[0];
   reportId = report?.id || '';
   $('workspace').hidden = !reports.length;
+  // Keep imported files in their tab when a visitor checks the example.
+  $('ticker-example').target = reports.length ? '_blank' : '_self';
+  $('ticker-example').title = reports.length ? 'Open Ticker Check in a new tab' : 'Open Ticker Check';
   for (const key of Object.keys(labels)) $('view-' + key).setAttribute('aria-pressed', String(type === key));
   const corrections = type === 'corrections';
   $('market-title').textContent = labels[type];
@@ -169,6 +172,11 @@ function renderSeries() {
   series = comparison(reports, type, rowKey(selected), metric.key);
   $('compare-symbol').textContent = `${selected.symbol} · ${selected.market}`;
   $('compare-name').textContent = selected.name;
+  // Pass only a known public example, never arbitrary text from the report.
+  const example = ['RY', 'BCE', 'SHOP', 'IBM', 'GOOG'].find(code => code === selected.symbol);
+  const link = $('check-listing');
+  link.href = './tickercheck/' + (example ? '#example=' + example : '');
+  link.textContent = example ? 'Compare ' + example + ' listings in a new tab ↗' : 'Compare tickers in a new tab ↗';
   const available = series.filter(item => item.value !== null && item.value !== undefined);
   const max = metric.percent ? 100 : Math.max(1, ...available.map(item => Math.abs(item.value)));
   $('comparison-tip').textContent = series.length < 2 ? 'Add another report of this type for a comparison.'
