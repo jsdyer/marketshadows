@@ -40,7 +40,7 @@ python3 -m unittest discover -s tests -v
 python3 -m http.server 8000 --directory dist
 ```
 
-Open `http://localhost:8000/`. The build downloads the versioned, hash-pinned SheetJS 0.20.3 full browser script and its licence from the official project CDN. An offline build accepts these exact files with `python3 scripts/build.py --vendor-dir /path/to/asset-copies`. GitHub Pages serves `dist/` using relative URLs.
+Open `http://localhost:8000/`. The build downloads the versioned, hash-pinned SheetJS 0.20.3 full browser script and its licence from the official project CDN. An offline build accepts these exact files with `python3 scripts/build.py --vendor-dir /path/to/asset-copies`. GitHub Pages serves `dist/` using relative URLs. Keep the two replay asset links unversioned in `web/robintrack/index.html`. The build appends the first 16 hex characters of each file’s SHA-256 digest to its URL in `dist/` so cache versions follow the files and the catalogue monitor can check the module path.
 
 Changes between reports ranks matching securities by absolute movement, increase or decrease for a chosen pair of dated reports. The workspace keeps trading and position measures separate and shows percentage-point movements for share-of-trading measures. It excludes absent, ambiguous and unchanged observations. The visible list caps at 15 and the ranked CSV includes every filtered movement with both source filenames and dates.
 

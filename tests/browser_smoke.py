@@ -1,5 +1,6 @@
 """Verify the local CIRO importer and the nested public holder-count replay."""
 import csv
+from hashlib import sha256
 import os
 from pathlib import Path
 import sys
@@ -58,6 +59,13 @@ with sync_playwright() as playwright:
     page.locator("#clear").click()
     expect(page.locator("#workspace")).to_be_hidden()
     page.locator(".replay-entry").click()
+    for filename, selector, attr in [
+        ("replay.mjs", 'script[type="module"][src*="replay.mjs"]', "src"),
+        ("replay.css", 'link[rel="stylesheet"][href*="replay.css"]', "href"),
+    ]:
+        asset = Path(__file__).resolve().parents[1] / "web" / "robintrack" / filename
+        version = sha256(asset.read_bytes()).hexdigest()[:16]
+        expect(page.locator(selector)).to_have_attribute(attr, f"./{filename}?v={version}")
     expect(page.locator("#day")).to_have_text("Mar 25, 2020")
     expect(page.locator("#bars")).to_contain_text("153,397")
     expect(page.locator("#coverage")).to_contain_text("8,614")

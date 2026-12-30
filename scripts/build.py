@@ -29,11 +29,25 @@ def asset(name, vendor_dir):
     return contents
 
 
+def version_replay(directory):
+    """Give the published replay assets the versions used by CoolCode checks."""
+    page = directory / "index.html"
+    html = page.read_text(encoding="utf-8")
+    for name in ("replay.mjs", "replay.css"):
+        reference = f'"./{name}"'
+        if html.count(reference) != 1:
+            raise ValueError(f"Expected one unversioned {name} link in {page}")
+        version = sha256((directory / name).read_bytes()).hexdigest()[:16]
+        html = html.replace(reference, f'"./{name}?v={version}"')
+    page.write_text(html, encoding="utf-8")
+
+
 def build(vendor_dir):
     assets = {name: asset(name, vendor_dir) for name in VENDOR}
     with tempfile.TemporaryDirectory(dir=ROOT) as directory:
         staging = Path(directory) / "site"
         shutil.copytree(ROOT / "web", staging)
+        version_replay(staging / "robintrack")
         vendor = staging / "vendor"
         vendor.mkdir()
         for name, contents in assets.items():
